@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+.vscode
+old-v1
+old-v2
+.claude

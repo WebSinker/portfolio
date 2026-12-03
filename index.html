@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lee Yong Han | Software, AI &amp; Robotics</title>
+  <meta name="description" content="Portfolio of Lee Yong Han, a Computer Science (AI) student at APU building full-stack platforms, agentic AI, AR/3D and robotics projects.">
+  <meta property="og:title" content="Lee Yong Han | Software, AI & Robotics">
+  <meta property="og:description" content="Full-stack platforms, agentic AI, AR/3D, robotics and CTF.">
+  <meta name="theme-color" content="#080914">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ff5a1f'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <canvas id="world" class="world" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" /></svg><span id="loaderPct">0</span></div>
+    <p class="loader__label">Assembling particles</p>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><span></span></div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__brand" aria-label="Back to top"><span class="nav__orb"></span>Lee Yong Han</a>
+    <nav aria-label="Main">
+      <ol class="nav__links">
+        <li><a href="#about"><i>01</i>About</a></li>
+        <li><a href="#experience"><i>02</i>Experience</a></li>
+        <li><a href="#projects"><i>03</i>Work</a></li>
+        <li><a href="#skills"><i>04</i>Skills</a></li>
+        <li><a href="#awards"><i>05</i>Awards</a></li>
+        <li><a href="#contact"><i>06</i>Contact</a></li>
+      </ol>
+    </nav>
+    <a class="pill pill--line magnetic nav__resume" href="/Lee_Yong_Han_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <!-- Section rail: shows which chapter you're in -->
+  <aside class="rail" aria-hidden="true">
+    <span class="rail__num" id="railNum">00</span>
+    <span class="rail__track"><span id="railFill"></span></span>
+    <span class="rail__total">06</span>
+  </aside>
+
+  <main id="top">
+    <!-- 00 HERO -->
+    <section class="hero chapter" data-stage="0" id="hero">
+      <div class="hero__inner">
+        <p class="eyebrow hero__eyebrow"><span class="dot"></span>Available for internships · Kuala Lumpur</p>
+        <h1 class="hero__name" aria-label="Lee Yong Han">
+          <span class="mask"><span class="hero__line">Lee Yong</span></span>
+          <span class="mask"><span class="hero__line hero__line--accent">Han</span></span>
+        </h1>
+        <p class="hero__lead">
+          Computer Science (AI) student building
+          <span class="scramble" id="scramble">full-stack platforms</span>
+        </p>
+        <div class="hero__cta">
+          <a href="#projects" class="pill pill--solid magnetic">Explore my work</a>
+          <a href="#contact" class="pill pill--line magnetic">Say hello</a>
+        </div>
+      </div>
+      <ul class="hero__facts">
+        <li><b>Lead dev</b><span>Pre-launch rental platform</span></li>
+        <li><b>Finalist</b><span>Supervity AutoPilot Asia 2026</span></li>
+        <li><b>Ex-intern</b><span>Robotic AI, Sciencetech Education</span></li>
+      </ul>
+      <div class="hero__scroll" aria-hidden="true"><span>Scroll to morph</span><i></i></div>
+    </section>
+
+    <!-- 01 ABOUT -->
+    <section class="chapter about" data-stage="1" id="about">
+      <div class="chapter__col chapter__col--right">
+        <header class="chapter__head">
+          <span class="chapter__num">01</span>
+          <h2 class="chapter__title" data-scramble>About</h2>
+        </header>
+        <p class="about__big reveal-lines">I build whole products, from the database schema to the last animation frame.</p>
+        <p class="about__text reveal">
+          I'm studying for a Bachelor of Computer Science (Hons) in Artificial Intelligence at Asia Pacific University,
+          after finishing a Diploma in ICT (Software Engineering) with a 3.72 CGPA. Lately I've built a rental marketplace,
+          an AI agent that makes finance decisions, a co-op 3D game, AR teaching apps and robots that track objects with a camera.
+          Outside of that, I play CTFs.
+        </p>
+        <dl class="numbers">
+          <div class="reveal"><dt><span data-count="20">0</span>+</dt><dd>Projects on GitHub</dd></div>
+          <div class="reveal"><dt><span data-count="30">0</span>+</dt><dd>Certificates &amp; workshops</dd></div>
+          <div class="reveal"><dt><span data-count="800">0</span>+</dt><dd>People at my AI STEM talk</dd></div>
+          <div class="reveal"><dt>#<span data-count="46">0</span></dt><dd>of 193 teams, CyDES 2025</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 02 EXPERIENCE -->
+    <section class="chapter experience" data-stage="2" id="experience">
+      <div class="chapter__col chapter__col--left">
+        <header class="chapter__head">
+          <span class="chapter__num">02</span>
+          <h2 class="chapter__title" data-scramble>Experience</h2>
+        </header>
+
+        <div class="roles">
+          <article class="role reveal">
+            <div class="role__top">
+              <h3>Lead Developer</h3>
+              <span class="role__date">2026 – now</span>
+            </div>
+            <p class="role__where">Room-rental platform · pre-launch business project · Klang Valley</p>
+            <ul>
+              <li>Handle most of the development in a two-person team, from tenant search through booking and payment.</li>
+              <li>Built the tenant UI, admin console, listing review and an owner wizard with ownership verification.</li>
+              <li>Implemented booking payment logic, FPX / e-wallet / card payments and key-delivery tracking.</li>
+              <li>Added map search with walking distances to campuses, malls and LRT/MRT, plus 3D virtual room tours.</li>
+            </ul>
+            <p class="stack">Next.js · TypeScript · PostgreSQL · Prisma · MapLibre · Three.js · Vercel</p>
+          </article>
+
+          <article class="role reveal">
+            <div class="role__top">
+              <h3>Robotic AI Intern</h3>
+              <span class="role__date">Sep 2025 – Feb 2026</span>
+            </div>
+            <p class="role__where">Sciencetech Education Sdn Bhd · Kuala Lumpur</p>
+            <ul>
+              <li>Built an Android AR teaching app end to end in Unity + Vuforia with gestures, collisions and animation triggers.</li>
+              <li>Optimised 3D assets with level-of-detail and texture compression for school devices.</li>
+              <li>Programmed LEGO EV3 / Spike robots in Python (PID control) and added a Pixy2 camera over I2C for object tracking.</li>
+              <li>Co-taught robotics in schools and co-presented an "AI STEM" talk to 800+ people with a live AR demo.</li>
+            </ul>
+            <p class="stack">Unity · Vuforia · C# · Python · LEGO Spike · Pixy2</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 PROJECTS: stacked sticky cards -->
+    <section class="chapter projects" data-stage="3" id="projects">
+      <header class="chapter__head chapter__head--center">
+        <span class="chapter__num">03</span>
+        <h2 class="chapter__title" data-scramble>Selected work</h2>
+        <p class="chapter__sub">Eight projects from the last year and a half. Scroll and they stack.</p>
+      </header>
+
+      <div class="stack-cards">
+        <article class="pcard" style="--tint: #ff5a1f">
+          <div class="pcard__meta"><span>01</span><span>Hackathon · Aug 2026</span><span class="pcard__flag">Finalist</span></div>
+          <div class="pcard__main">
+            <h3>AutoPilot AP Command Center</h3>
+            <p>An AI accounts-payable agent for the Supervity AutoPilot Asia 2026 hackathon, built with Shermaine Yap. Eight orchestrated operators check duplicates, bank-detail changes, three-way match and FX, then a 7-policy gate decides PAY, HOLD or DECLINE. A back-test replays threshold changes against 141 past human approvals.</p>
+          </div>
+          <div class="pcard__foot"><p class="stack">Python · FastAPI · Docker · Supabase · 234 tests</p><a href="https://github.com/WebSinker/Supervity_Auto_Scuba67_AP_Finance" target="_blank" rel="noopener" class="arrow-link">Code <span>↗</span></a></div>
+        </article>
+
+        <article class="pcard" style="--tint: #8f9cff">
+          <div class="pcard__meta"><span>02</span><span>3D game · Oct 2026</span></div>
+          <div class="pcard__main">
+            <h3>The Late Table</h3>
+            <p>An Overcooked-style co-op cooking game with Japanese and Chinese themed kitchens, story mode and cutscenes. Two players connect over LAN with automatic game discovery, and a layered effects system adds particles, synthesised sound and glow.</p>
+          </div>
+          <div class="pcard__foot"><p class="stack">Python · Ursina · Networking · Game design</p></div>
+        </article>
+
+        <article class="pcard" style="--tint: #4de0ff">
+          <div class="pcard__meta"><span>03</span><span>MCP · Jul 2025</span></div>
+          <div class="pcard__main">
+            <h3>API Docs MCP Server</h3>
+            <p>A Model Context Protocol server that loads OpenAPI/Swagger specs, searches endpoints, generates JS, Python and cURL samples, and exposes Gemini code-review tools inside VS Code's Copilot agent mode.</p>
+          </div>
+          <div class="pcard__foot"><p class="stack">TypeScript · Node.js · MCP SDK · Gemini</p><a href="https://github.com/WebSinker/api-docs-mcp" target="_blank" rel="noopener" class="arrow-link">Code <span>↗</span></a></div>
+        </article>
+
+        <article class="pcard" style="--tint: #ffb36b">
+          <div class="pcard__meta"><span>04</span><span>Personal project · Aug 2025</span></div>
+          <div class="pcard__main">
+            <h3>Joget Gemini AI Plugin</h3>
+            <p>Turns the Joget low-code platform into an AI-assisted learning system: a database-aware chat assistant, automatic and batch assignment grading, and quality scoring for teaching materials, all over REST endpoints.</p>
+          </div>
+          <div class="pcard__foot"><p class="stack">Java · Joget API · Gemini · PDFBox · MySQL</p><a href="https://github.com/WebSinker/Joget-Gemini-Plugin" target="_blank" rel="noopener" class="arrow-link">Code <span>↗</span></a></div>
+        </article>
+
+        <article class="pcard" style="--tint: #7dffb0">
+          <div class="pcard__meta"><span>05</span><span>AR · Mar 2026</span></div>
+          <div class="pcard__main">
+            <h3>Interactive AR Solar System</h3>
+            <p>Point a phone at an image target and the solar system appears. Unity handles the interaction, collisions and triggers while Vuforia handles camera tracking.</p>
+          </div>
+          <div class="pcard__foot"><p class="stack">Unity · Vuforia · C#</p><a href="https://github.com/WebSinker/VR_interactable_Solar_System_with_Vuforia" target="_blank" rel="noopener" class="arrow-link">Code <span>↗</span></a></div>
+        </article>
+
+        <article class="pcard" style="--tint: #ffd36b">
+          <div class="pcard__meta"><span>06</span><span>x86 Assembly · Oct 2026</span></div>
+          <div class="pcard__main">
+            <h3>Bitwise Toolkit &amp; CPU Inspector</h3>
+            <p>A 32-bit NASM program that uses only Linux syscalls: a base converter, bitwise and CPU-flags labs, an XOR cipher with a djb2 hash, and a CPUID inspector with hypervisor detection and RDTSC timing.</p>
+          </div>
+          <div class="pcard__foot"><p class="stack">NASM · x86 · Linux syscalls</p><a href="https://github.com/WebSinker/CSLLT-Bitwise-Toolkit" target="_blank" rel="noopener" class="arrow-link">Code <span>↗</span></a></div>
+        </article>
+
+        <article class="pcard" style="--tint: #ff7ab8">
+          <div class="pcard__meta"><span>07</span><span>Great AI Hackathon · Sep 2025</span></div>
+          <div class="pcard__main">
+            <h3>Government Document Assistant</h3>
+            <p>A serverless chatbot that helps people work out which government form they need and how to complete it, running on Amazon Nova Pro through AWS Bedrock.</p>
+          </div>
+          <div class="pcard__foot"><p class="stack">AWS Bedrock · Lambda · S3 · Node.js</p><a href="https://github.com/WebSinker/Great_AI_Hackathon" target="_blank" rel="noopener" class="arrow-link">Code <span>↗</span></a></div>
+        </article>
+
+        <article class="pcard" style="--tint: #ff5a1f">
+          <div class="pcard__meta"><span>08</span><span>Computer vision · Jul 2025</span></div>
+          <div class="pcard__main">
+            <h3>Hand Gesture Control</h3>
+            <p>Real-time webcam hand tracking that drives the mouse: point to move, pinch to click, pinch and hold to drag, with per-user calibration and adaptive sensitivity.</p>
+          </div>
+          <div class="pcard__foot"><p class="stack">Python · MediaPipe · OpenCV</p><a href="https://github.com/WebSinker/Hand_Gesture_Recognition" target="_blank" rel="noopener" class="arrow-link">Code <span>↗</span></a></div>
+        </article>
+      </div>
+
+      <div class="also">
+        <h3 class="also__title reveal">Also built</h3>
+        <ul class="also__list">
+          <li class="reveal"><a href="https://github.com/WebSinker/food_scanner" target="_blank" rel="noopener"><b>AI Food Scanner</b><span>Flutter · Gemini calorie estimates from a photo</span></a></li>
+          <li class="reveal"><a href="https://github.com/WebSinker/Java_Degree_APU" target="_blank" rel="noopener"><b>Service Centre System</b><span>JavaFX multi-role desktop app</span></a></li>
+          <li class="reveal"><a href="https://github.com/WebSinker/AR_PICtoVID_Blender" target="_blank" rel="noopener"><b>AR Picture-to-Video</b><span>Browser AR over printed images</span></a></li>
+          <li class="reveal"><a href="https://github.com/WebSinker/CyberSEC-Agent" target="_blank" rel="noopener"><b>CTF Assistant</b><span>FastAPI · OCR · challenge triage</span></a></li>
+          <li class="reveal"><a href="https://github.com/WebSinker/AI2SQL" target="_blank" rel="noopener"><b>AI2SQL</b><span>Natural language to MySQL</span></a></li>
+          <li class="reveal"><a href="https://github.com/WebSinker/ai_slide_assistant" target="_blank" rel="noopener"><b>AI Slide Assistant</b><span>Q&amp;A over lecture slides</span></a></li>
+          <li class="reveal"><a href="https://github.com/WebSinker/Trusted_research" target="_blank" rel="noopener"><b>Automated Researcher</b><span>Local LLM research reports</span></a></li>
+          <li class="reveal"><a href="https://github.com/WebSinker/Enhance-Productivity-Web-APP-Time-Leap" target="_blank" rel="noopener"><b>Time Leap</b><span>Team productivity app (team)</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 04 SKILLS -->
+    <section class="chapter skills" data-stage="4" id="skills">
+      <header class="chapter__head chapter__head--center">
+        <span class="chapter__num">04</span>
+        <h2 class="chapter__title" data-scramble>Toolbox</h2>
+      </header>
+      <div class="belts" aria-label="Skills">
+        <div class="belt" data-dir="-1"><div class="belt__row">
+          <span>Python</span><span>TypeScript</span><span>JavaScript</span><span>Java</span><span>C#</span><span>PHP</span><span>Dart</span><span>SQL</span><span>x86 NASM</span>
+        </div></div>
+        <div class="belt belt--alt" data-dir="1"><div class="belt__row">
+          <span>Next.js</span><span>React</span><span>Node.js</span><span>FastAPI</span><span>Flask</span><span>ASP.NET</span><span>JavaFX</span><span>Flutter</span><span>Tailwind</span>
+        </div></div>
+        <div class="belt" data-dir="-1"><div class="belt__row">
+          <span>Gemini</span><span>AWS Bedrock</span><span>Ollama</span><span>Agentic AI</span><span>MCP</span><span>PyTorch</span><span>TensorFlow</span><span>OpenCV</span><span>MediaPipe</span>
+        </div></div>
+      </div>
+      <div class="skillgrid">
+        <div class="reveal"><h3>Data &amp; cloud</h3><p>PostgreSQL, Prisma, MySQL, SQL Server, Firebase, Supabase, AWS, Vercel, Docker, GitHub Actions</p></div>
+        <div class="reveal"><h3>AR, 3D &amp; robotics</h3><p>Unity, Vuforia, Three.js, Ursina, Blender, LEGO EV3 / Spike, Pixy2</p></div>
+        <div class="reveal"><h3>Security &amp; systems</h3><p>Pwn / ROP, cryptography, web exploitation, reverse engineering, forensics, Linux admin, networking</p></div>
+      </div>
+    </section>
+
+    <!-- 05 AWARDS -->
+    <section class="chapter awards" data-stage="5" id="awards">
+      <div class="chapter__col chapter__col--right">
+        <header class="chapter__head">
+          <span class="chapter__num">05</span>
+          <h2 class="chapter__title" data-scramble>Awards</h2>
+        </header>
+        <ul class="wins">
+          <li class="win win--top reveal"><span class="win__year">2026</span><div><h3>Supervity AutoPilot Asia Hackathon</h3><p>Finalist · Finance / Accounts Payable track</p></div></li>
+          <li class="win reveal"><span class="win__year">2025</span><div><h3>CyDES 2025 CTF</h3><p>46th of 193 teams · team CLS</p></div></li>
+          <li class="win reveal"><span class="win__year">2025</span><div><h3>Great AI Hackathon</h3><p>AWS Bedrock document assistant</p></div></li>
+          <li class="win reveal"><span class="win__year">2024–25</span><div><h3>BDSEC CTF, APU iCTF, Solana Hackfest</h3><p>CTFs and hackathons</p></div></li>
+        </ul>
+        <h3 class="certs__title reveal">Certifications</h3>
+        <ul class="certs">
+          <li class="reveal"><b>Cisco</b> CCNA: Introduction to Networks <i>2026</i></li>
+          <li class="reveal"><b>Red Hat</b> System Administration I &amp; II (RH124, RH134) <i>2026</i></li>
+          <li class="reveal"><b>IBM SkillsBuild</b> Generative AI, LLMs &amp; AI ethics badges <i>2026</i></li>
+          <li class="reveal"><b>MyDIGITAL</b> Agentic AI, AI Safety, Cybersecurity, Cloud, Quantum <i>2026</i></li>
+          <li class="reveal"><b>GDSC / GDG APU</b> AI &amp; CV, Wi-Fi Ethical Hacker, PwnAI, PwnCrypt <i>2024</i></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 06 CONTACT -->
+    <section class="chapter contact" data-stage="6" id="contact">
+      <div class="contact__inner">
+        <span class="chapter__num">06</span>
+        <h2 class="contact__title"><span class="mask"><span class="contact__line">Let's make</span></span><span class="mask"><span class="contact__line">something <em>move</em></span></span></h2>
+        <p class="contact__sub">Looking for an intern who can take a feature from idea to deployed? I'd love to hear about it.</p>
+        <button class="mail magnetic" id="mail" data-email="yonghan91503@gmail.com">
+          <span class="mail__addr">yonghan91503@gmail.com</span>
+          <span class="mail__hint" id="mailHint">Click to copy</span>
+        </button>
+        <div class="contact__links">
+          <a class="pill pill--line magnetic" href="https://github.com/WebSinker" target="_blank" rel="noopener">GitHub</a>
+          <a class="pill pill--line magnetic" href="https://www.linkedin.com/in/yong-han-lee-491b682a1/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="pill pill--solid magnetic" href="/Lee_Yong_Han_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        </div>
+      </div>
+      <footer class="foot">
+        <span>© 2026 Lee Yong Han</span>
+        <span>Built with Three.js, GSAP &amp; Vite</span>
+        <span>KL <span id="clock">--:--</span></span>
+      </footer>
+    </section>
+  </main>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Work</a>
+    <a href="#skills">Skills</a><a href="#awards">Awards</a><a href="#contact">Contact</a>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
